@@ -112,7 +112,7 @@ try {
     fs::create_directories(stateDir);
 
     catalog::NodeConfig config = catalog::loadOrMakeNodeKeys(stateDir / kKeyFile);
-    config.trackers = catalog::builtInTrackers();
+    config.trackers = catalog::trackers();
     catalog::CatalogStore store(stateDir / kDatabaseFile, registry::builtInRoot());
 
     routerConfig.dataDir = stateDir / kRouterDir;
