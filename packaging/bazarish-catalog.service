@@ -1,0 +1,45 @@
+[Unit]
+Description=Bazarish catalog node
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=bazarish-catalog
+Group=bazarish-catalog
+EnvironmentFile=/etc/bazarish-catalog/catalog.env
+ExecStart=/usr/lib/bazarish-catalog/bazarish-catalog $CATALOG_ARGS
+Restart=on-failure
+RestartSec=5
+LimitNOFILE=65536
+
+StateDirectory=bazarish-catalog
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+NoNewPrivileges=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged
+MemoryDenyWriteExecute=true
+LockPersonality=true
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+ProtectProc=invisible
+RemoveIPC=true
+UMask=0077
+ReadWritePaths=/var/lib/bazarish-catalog
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,11 @@
+#!/bin/sh
+# Bazarish project (c) 2026
+# A purge leaves catalog.env, the node key and the catalog; the catalog is fetched again if removed by hand.
+set -e
+
+if [ "$1" = "purge" ]; then
+    rm -f /etc/systemd/system/multi-user.target.wants/bazarish-catalog.service
+fi
+if [ -d /run/systemd/system ]; then
+    systemctl daemon-reload
+fi

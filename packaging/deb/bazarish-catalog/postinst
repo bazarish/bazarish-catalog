@@ -1,0 +1,42 @@
+#!/bin/sh
+# Bazarish project (c) 2026
+# The arguments and the state are the operator's: made once when missing, never written over.
+set -e
+
+readonly kArgs=/etc/bazarish-catalog/catalog.env
+readonly kState=/var/lib/bazarish-catalog
+
+if [ "$1" = "configure" ]; then
+    if ! getent passwd bazarish-catalog >/dev/null; then
+        adduser --system --group --home "$kState" --no-create-home bazarish-catalog
+    fi
+    if [ ! -d /etc/bazarish-catalog ]; then
+        install -d -o root -g bazarish-catalog -m 0750 /etc/bazarish-catalog
+    fi
+    if [ ! -d "$kState" ]; then
+        install -d -o bazarish-catalog -g bazarish-catalog -m 0700 "$kState"
+    fi
+    fresh=
+    if [ ! -e "$kArgs" ]; then
+        (
+            umask 027
+            echo 'CATALOG_ARGS=' > "$kArgs"
+        )
+        chgrp bazarish-catalog "$kArgs"
+        fresh=yes
+    fi
+    if [ -d /run/systemd/system ]; then
+        systemctl daemon-reload
+        systemctl try-restart bazarish-catalog.service
+    fi
+    if [ -n "$fresh" ]; then
+        cat <<NOTICE
+The Bazarish catalog node is installed and not started. To finish:
+
+1. Optionally put --sam <host:port> in $kArgs as CATALOG_ARGS to use a
+   running router's SAM bridge instead of the built-in router
+2. systemctl enable --now bazarish-catalog
+3. journalctl -u bazarish-catalog shows the node's address
+NOTICE
+    fi
+fi
