@@ -33,8 +33,7 @@ constexpr int kMaxPort = 65535;
 
 constexpr char kUsage[]
     = "usage: bazarish-catalog [--sam <host:port>] [--state <dir>]\n"
-      "  --sam    reach I2P through this SAM bridge instead of the built-in router;\n"
-      "           the node then finds other nodes through trackers alone, without the DHT\n"
+      "  --sam    reach I2P through this SAM bridge instead of the built-in router\n"
       "  --state  where the node key, the catalog and the router keep their files (default %s)\n";
 
 const char* const kOptions[] = {"--sam", "--state"};

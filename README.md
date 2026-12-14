@@ -28,8 +28,7 @@ bazarish-catalog [--sam <host:port>] [--state <dir>]
 - `--state`: where the node key (`node.key`), the catalog (`catalog.db`) and the
   router (`i2p/`) are kept; `/var/lib/bazarish-catalog` by default. A missing key
   is made at the first start.
-- `--sam`: reach I2P through a running router's SAM bridge. Without the built-in
-  router the node runs no DHT and finds other nodes through trackers alone.
+- `--sam`: reach I2P through a running router's SAM bridge.
 
 The log names the node's address, `<b32>#<fingerprint>`.
 

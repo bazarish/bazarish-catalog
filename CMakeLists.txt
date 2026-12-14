@@ -13,6 +13,7 @@ if(NOT EXISTS "${BAZARISH_COMMON_DIR}/CMakeLists.txt")
         " - run: git submodule update --init --recursive")
 endif()
 set(BAZARISH_WITH_CLIENT OFF CACHE BOOL "Build the client core library")
+set(BAZARISH_WITH_CATALOG_NODE ON CACHE BOOL "Build the catalog node library" FORCE)
 add_subdirectory(${BAZARISH_COMMON_DIR} bazarish-common)
 
 add_executable(bazarish-catalog src/Main.cpp)
