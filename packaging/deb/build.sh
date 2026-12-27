@@ -31,6 +31,8 @@ install -D -m 0755 "$kBuild/$kPackage" "$kStage/usr/lib/$kPackage/$kPackage"
 strip --strip-unneeded "$kStage/usr/lib/$kPackage/$kPackage"
 install -D -m 0644 "packaging/$kPackage.service" "$kStage/usr/lib/systemd/system/$kPackage.service"
 install -D -m 0644 README.md "$kStage/usr/share/doc/$kPackage/README.md"
+install -D -m 0644 LICENSE "$kStage/usr/share/doc/$kPackage/LICENSE"
+install -D -m 0644 packaging/THIRD-PARTY-NOTICES.txt "$kStage/usr/share/doc/$kPackage/THIRD-PARTY-NOTICES.txt"
 
 # dpkg-shlibdeps reads the package name from a control file beside the binaries.
 readonly kProbe=$kBuild/shlibs
